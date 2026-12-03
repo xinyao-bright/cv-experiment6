@@ -1,0 +1,8 @@
+{
+  "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+  "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+  "enum": "Inception_V3_Weights.IMAGENET1K_V1",
+  "published_weights_include_aux": true,
+  "experiment_aux_logits": false,
+  "experiment_transform_input": false
+}

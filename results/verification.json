@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "absolute_tolerance": {
+    "metrics_and_probabilities": 1e-12,
+    "float32_cross_entropy": 1e-06
+  },
+  "scope": "export consistency; does not rerun model inference",
+  "input_sha256": {
+    "summary.json": "6c3b61ce194c7740e7f262d1e2ba5749241ef01f6bae8ba643ed9cecec7d0f00",
+    "histories.csv": "8e77cde70361cdc0593a6a8f941c8bf6c0114f7e89bb2806a7598cc07bf8b3af",
+    "predictions.csv": "e30c0e117419f1846e81ff842fb4eb27ef17a524c717f1e89bcee952e8e67eae",
+    "split_indices.npz": "43d8ad573a541776261b5a40c7cbc299d622e5335d21e888b15c161c7c4abf0c",
+    "analysis.npz": "a5814d026be8b24952e4443f453552220dd96d7d3b00378186b1f7ad4bee4d83",
+    "status.json": "ab6108435f352d9109de835c8c8598d0305e725acdb6b3bf12eb6939882a6cf7"
+  },
+  "split": {
+    "train": {
+      "total": 600,
+      "per_class": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ]
+    },
+    "validation": {
+      "total": 200,
+      "per_class": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "test": {
+      "total": 1000,
+      "per_class": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "unused_official_training_examples": 59200,
+    "partition_note": "train/validation use official train; test uses official test",
+    "sha256": "df23aa09ea96f6cbeab45e0a64b9d0ae233b36fa01062ef78a021938f6d14c61"
+  },
+  "official_label_authentication": {
+    "status": "PASS",
+    "scope": "selected labels match official MD5-checked label archives",
+    "label_resources": {
+      "train-labels-idx1-ubyte.gz": {
+        "md5": "25c81989df183df01b3e8a0aad5dffbe",
+        "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845"
+      },
+      "t10k-labels-idx1-ubyte.gz": {
+        "md5": "bb300cfdad3c16e7a12a480ee83cd310",
+        "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+      }
+    }
+  },
+  "histories": {
+    "finetune": {
+      "epochs": 10,
+      "best_epoch": 5,
+      "validation_loss": 0.37665908694267275
+    },
+    "frozen_pretrained": {
+      "epochs": 10,
+      "best_epoch": 3,
+      "validation_loss": 0.5900981611013413
+    },
+    "frozen_random": {
+      "epochs": 10,
+      "best_epoch": 1,
+      "validation_loss": 1.3367437291145325
+    }
+  },
+  "predictions": {
+    "finetune": {
+      "total": 1000,
+      "correct": 850,
+      "errors": 150,
+      "accuracy": 0.85,
+      "loss": 0.503518824599763,
+      "macro_f1": 0.8451372507206285
+    },
+    "frozen_pretrained": {
+      "total": 1000,
+      "correct": 807,
+      "errors": 193,
+      "accuracy": 0.807,
+      "loss": 0.5931865776973516,
+      "macro_f1": 0.8059126674333316
+    },
+    "frozen_random": {
+      "total": 1000,
+      "correct": 684,
+      "errors": 316,
+      "accuracy": 0.684,
+      "loss": 0.9332662905898867,
+      "macro_f1": 0.67978485983875
+    }
+  }
+}

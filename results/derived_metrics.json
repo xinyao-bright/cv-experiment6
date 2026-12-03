@@ -1,0 +1,31 @@
+{
+  "paired_counts": [
+    [
+      "A 预训练全参数微调 与 B 冻结预训练特征",
+      95,
+      52
+    ],
+    [
+      "B 冻结预训练特征 与 C 冻结随机特征",
+      187,
+      64
+    ]
+  ],
+  "calibration": {
+    "finetune": {
+      "ece_10_bins": 0.0493880129148515,
+      "mean_confidence": 0.8906895165524531,
+      "mean_confidence_on_errors": 0.724694825588596
+    },
+    "frozen_pretrained": {
+      "ece_10_bins": 0.037511804856175536,
+      "mean_confidence": 0.8404198607591193,
+      "mean_confidence_on_errors": 0.656251447951238
+    },
+    "frozen_random": {
+      "ece_10_bins": 0.040772409152533655,
+      "mean_confidence": 0.6857214987447566,
+      "mean_confidence_on_errors": 0.5521816861529429
+    }
+  }
+}

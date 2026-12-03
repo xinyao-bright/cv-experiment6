@@ -1,0 +1,70 @@
+{"python": "3.10.21", "pytorch": "2.15.0.dev20260923+cpu", "torchvision": "0.30.0.dev20260922+cpu", "numpy": "2.2.6", "device": "cpu", "threads": 4, "platform": "Windows-10-10.0.26200-SP0"}
+Split ready train=600 validation=200 test=1000 sha256=df23aa09ea96f6cbeab45e0a64b9d0ae233b36fa01062ef78a021938f6d14c61
+Official weight SHA256 0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef
+finetune epoch 01/10 train_loss=1.55142 train_acc=0.53167 val_loss=0.93763 val_acc=0.82500 seconds=153.38
+finetune epoch 02/10 train_loss=0.65832 train_acc=0.81000 val_loss=0.51979 val_acc=0.85500 seconds=123.15
+finetune epoch 03/10 train_loss=0.31215 train_acc=0.91500 val_loss=0.47127 val_acc=0.84000 seconds=126.96
+finetune epoch 04/10 train_loss=0.21918 train_acc=0.94000 val_loss=0.40578 val_acc=0.87500 seconds=129.61
+finetune epoch 05/10 train_loss=0.15131 train_acc=0.95667 val_loss=0.37666 val_acc=0.88000 seconds=133.72
+finetune epoch 06/10 train_loss=0.15037 train_acc=0.96000 val_loss=0.40510 val_acc=0.88000 seconds=253.69
+finetune epoch 07/10 train_loss=0.11233 train_acc=0.96500 val_loss=0.50455 val_acc=0.86500 seconds=335.53
+finetune epoch 08/10 train_loss=0.12891 train_acc=0.96500 val_loss=0.61449 val_acc=0.83000 seconds=184.51
+finetune epoch 09/10 train_loss=0.12412 train_acc=0.97333 val_loss=0.46075 val_acc=0.86500 seconds=123.67
+finetune epoch 10/10 train_loss=0.05698 train_acc=0.98833 val_loss=0.44383 val_acc=0.89000 seconds=141.60
+Feature cache frozen_pretrained train: 16/600
+Feature cache frozen_pretrained train: 176/600
+Feature cache frozen_pretrained train: 336/600
+Feature cache frozen_pretrained train: 496/600
+Feature cache frozen_pretrained train finished in 46.33s
+Feature cache frozen_pretrained validation: 16/200
+Feature cache frozen_pretrained validation: 176/200
+Feature cache frozen_pretrained validation finished in 14.73s
+frozen_pretrained epoch 01/10 train_loss=1.02485 train_acc=0.65333 val_loss=0.63526 val_acc=0.81000 seconds=0.04
+frozen_pretrained epoch 02/10 train_loss=0.41330 train_acc=0.86333 val_loss=0.63272 val_acc=0.79500 seconds=0.05
+frozen_pretrained epoch 03/10 train_loss=0.25554 train_acc=0.90833 val_loss=0.59010 val_acc=0.81500 seconds=0.05
+frozen_pretrained epoch 04/10 train_loss=0.18681 train_acc=0.93833 val_loss=0.60460 val_acc=0.83000 seconds=0.04
+frozen_pretrained epoch 05/10 train_loss=0.15322 train_acc=0.96000 val_loss=0.65183 val_acc=0.80000 seconds=0.04
+frozen_pretrained epoch 06/10 train_loss=0.11319 train_acc=0.96667 val_loss=0.63178 val_acc=0.81000 seconds=0.07
+frozen_pretrained epoch 07/10 train_loss=0.09190 train_acc=0.98167 val_loss=0.64029 val_acc=0.82500 seconds=0.06
+frozen_pretrained epoch 08/10 train_loss=0.07076 train_acc=0.99167 val_loss=0.67415 val_acc=0.80000 seconds=0.06
+frozen_pretrained epoch 09/10 train_loss=0.07391 train_acc=0.98333 val_loss=0.69071 val_acc=0.80000 seconds=0.06
+frozen_pretrained epoch 10/10 train_loss=0.06035 train_acc=0.98167 val_loss=0.70071 val_acc=0.80500 seconds=0.05
+Feature cache frozen_random train: 16/600
+Feature cache frozen_random train: 176/600
+Feature cache frozen_random train: 336/600
+Feature cache frozen_random train: 496/600
+Feature cache frozen_random train finished in 38.61s
+Feature cache frozen_random validation: 16/200
+Feature cache frozen_random validation: 176/200
+Feature cache frozen_random validation finished in 12.57s
+frozen_random epoch 01/10 train_loss=1.32488 train_acc=0.57000 val_loss=1.33674 val_acc=0.70500 seconds=0.03
+frozen_random epoch 02/10 train_loss=0.83977 train_acc=0.71167 val_loss=1.37388 val_acc=0.74500 seconds=0.03
+frozen_random epoch 03/10 train_loss=0.77574 train_acc=0.73833 val_loss=1.73046 val_acc=0.66000 seconds=0.04
+frozen_random epoch 04/10 train_loss=0.73093 train_acc=0.75667 val_loss=1.36054 val_acc=0.75000 seconds=0.03
+frozen_random epoch 05/10 train_loss=0.59132 train_acc=0.79333 val_loss=1.36324 val_acc=0.75000 seconds=0.03
+frozen_random epoch 06/10 train_loss=0.57341 train_acc=0.79500 val_loss=1.43314 val_acc=0.74500 seconds=0.03
+frozen_random epoch 07/10 train_loss=0.54467 train_acc=0.79667 val_loss=1.49396 val_acc=0.72500 seconds=0.03
+frozen_random epoch 08/10 train_loss=0.51961 train_acc=0.81500 val_loss=1.56144 val_acc=0.72500 seconds=0.03
+frozen_random epoch 09/10 train_loss=0.46181 train_acc=0.82667 val_loss=1.67567 val_acc=0.71000 seconds=0.03
+frozen_random epoch 10/10 train_loss=0.42184 train_acc=0.83167 val_loss=1.59849 val_acc=0.71500 seconds=0.03
+All training and validation selection finished. Beginning locked test evaluation.
+TEST finetune accuracy=0.85000 loss=0.50352 macro_f1=0.84514
+Feature cache frozen_pretrained test: 16/1000
+Feature cache frozen_pretrained test: 176/1000
+Feature cache frozen_pretrained test: 336/1000
+Feature cache frozen_pretrained test: 496/1000
+Feature cache frozen_pretrained test: 656/1000
+Feature cache frozen_pretrained test: 816/1000
+Feature cache frozen_pretrained test: 976/1000
+Feature cache frozen_pretrained test finished in 65.32s
+TEST frozen_pretrained accuracy=0.80700 loss=0.59319 macro_f1=0.80591
+Feature cache frozen_random test: 16/1000
+Feature cache frozen_random test: 176/1000
+Feature cache frozen_random test: 336/1000
+Feature cache frozen_random test: 496/1000
+Feature cache frozen_random test: 656/1000
+Feature cache frozen_random test: 816/1000
+Feature cache frozen_random test: 976/1000
+Feature cache frozen_random test finished in 64.64s
+TEST frozen_random accuracy=0.68400 loss=0.93327 macro_f1=0.67978
+Complete: summary.json, histories.csv, predictions.csv, analysis.npz, split_indices.npz and checkpoints saved.

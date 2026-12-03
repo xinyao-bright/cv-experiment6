@@ -1,0 +1,7 @@
+{
+  "ece_10_equal_width_bins": {
+    "finetune": 0.0493880129148515,
+    "frozen_pretrained": 0.037511804856175536,
+    "frozen_random": 0.04077240915253365
+  }
+}

@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "python": "3.10.21",
+    "pytorch": "2.15.0.dev20260923+cpu",
+    "torchvision": "0.30.0.dev20260922+cpu",
+    "numpy": "2.2.6",
+    "device": "cpu",
+    "threads": 4,
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "config": {
+    "epochs": 10,
+    "batch_size": 16,
+    "seed": 42,
+    "optimizer": "Adam",
+    "finetune_learning_rate": 0.0001,
+    "probe_learning_rate": 0.001,
+    "dropout": 0.5,
+    "input": "Tensor bilinear antialias resize299; gray replicated3; Normalize(.5,.5); transform_input=False",
+    "aux_logits": false,
+    "selection": "minimum validation cross entropy",
+    "frozen_feature_transform": "training-only featurewise mean/std, population std; zero std replaced by1",
+    "split_sha256": "df23aa09ea96f6cbeab45e0a64b9d0ae233b36fa01062ef78a021938f6d14c61"
+  },
+  "data_split": {
+    "train": 600,
+    "validation": 200,
+    "test": 1000,
+    "train_per_class": 60,
+    "validation_per_class": 20,
+    "test_per_class": 100,
+    "sha256": "df23aa09ea96f6cbeab45e0a64b9d0ae233b36fa01062ef78a021938f6d14c61",
+    "hash_definition": "SHA256(train.int64.bytes + validation.int64.bytes + test.int64.bytes)",
+    "training_source": "FashionMNIST official train",
+    "test_source": "FashionMNIST official test"
+  },
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "pretrained": {
+    "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+    "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+    "enum": "Inception_V3_Weights.IMAGENET1K_V1",
+    "published_weights_include_aux": true,
+    "experiment_aux_logits": false,
+    "experiment_transform_input": false
+  },
+  "models": {
+    "finetune": {
+      "best_epoch": 5,
+      "validation_loss": 0.37665908694267275,
+      "train_seconds": 1709.5549931999994,
+      "parameter_count": 21806058,
+      "trainable_parameter_count": 21806058,
+      "learning_rate": 0.0001,
+      "dropout": 0.5,
+      "batch_norm": "train",
+      "feature_standardization": "none",
+      "test_seconds": 65.22810259999824,
+      "clean": {
+        "accuracy": 0.85,
+        "loss": 0.5035188271999359,
+        "correct": 850,
+        "total": 1000,
+        "macro_f1": 0.8451372507206285,
+        "confusion_matrix": [
+          [
+            84,
+            0,
+            5,
+            5,
+            1,
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            91,
+            2,
+            5,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            90,
+            1,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            91,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            5,
+            78,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            94,
+            0,
+            4,
+            0,
+            2
+          ],
+          [
+            14,
+            0,
+            26,
+            8,
+            10,
+            0,
+            40,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            96,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            97,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            10,
+            0,
+            89
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "name": "T-shirt/top",
+            "precision": 0.84,
+            "recall": 0.84,
+            "f1": 0.8399999999999999,
+            "support": 100
+          },
+          {
+            "label": 1,
+            "name": "Trouser",
+            "precision": 0.9891304347826086,
+            "recall": 0.91,
+            "f1": 0.9479166666666667,
+            "support": 100
+          },
+          {
+            "label": 2,
+            "name": "Pullover",
+            "precision": 0.6521739130434783,
+            "recall": 0.9,
+            "f1": 0.7563025210084033,
+            "support": 100
+          },
+          {
+            "label": 3,
+            "name": "Dress",
+            "precision": 0.7844827586206896,
+            "recall": 0.91,
+            "f1": 0.8425925925925926,
+            "support": 100
+          },
+          {
+            "label": 4,
+            "name": "Coat",
+            "precision": 0.8210526315789474,
+            "recall": 0.78,
+            "f1": 0.8,
+            "support": 100
+          },
+          {
+            "label": 5,
+            "name": "Sandal",
+            "precision": 0.9791666666666666,
+            "recall": 0.94,
+            "f1": 0.9591836734693877,
+            "support": 100
+          },
+          {
+            "label": 6,
+            "name": "Shirt",
+            "precision": 0.6779661016949152,
+            "recall": 0.4,
+            "f1": 0.5031446540880503,
+            "support": 100
+          },
+          {
+            "label": 7,
+            "name": "Sneaker",
+            "precision": 0.8648648648648649,
+            "recall": 0.96,
+            "f1": 0.9099526066350712,
+            "support": 100
+          },
+          {
+            "label": 8,
+            "name": "Bag",
+            "precision": 0.97,
+            "recall": 0.97,
+            "f1": 0.97,
+            "support": 100
+          },
+          {
+            "label": 9,
+            "name": "Ankle boot",
+            "precision": 0.956989247311828,
+            "recall": 0.89,
+            "f1": 0.922279792746114,
+            "support": 100
+          }
+        ]
+      },
+      "top_errors": [
+        {
+          "index": 349,
+          "test_index": 3553,
+          "true": 2,
+          "pred": 0,
+          "confidence": 0.9982678707377145
+        },
+        {
+          "index": 467,
+          "test_index": 4738,
+          "true": 2,
+          "pred": 4,
+          "confidence": 0.9971659004441834
+        },
+        {
+          "index": 704,
+          "test_index": 7195,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9952624311719723
+        },
+        {
+          "index": 614,
+          "test_index": 6258,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9941364709594261
+        },
+        {
+          "index": 923,
+          "test_index": 9122,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9930955354182515
+        },
+        {
+          "index": 183,
+          "test_index": 1953,
+          "true": 5,
+          "pred": 7,
+          "confidence": 0.9926964426382383
+        },
+        {
+          "index": 461,
+          "test_index": 4662,
+          "true": 4,
+          "pred": 3,
+          "confidence": 0.9864491328227065
+        },
+        {
+          "index": 498,
+          "test_index": 5077,
+          "true": 9,
+          "pred": 7,
+          "confidence": 0.9859548453636479
+        },
+        {
+          "index": 186,
+          "test_index": 1968,
+          "true": 3,
+          "pred": 0,
+          "confidence": 0.9850768577848285
+        },
+        {
+          "index": 330,
+          "test_index": 3334,
+          "true": 6,
+          "pred": 3,
+          "confidence": 0.9845857149355983
+        },
+        {
+          "index": 913,
+          "test_index": 8997,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9820778196759896
+        },
+        {
+          "index": 158,
+          "test_index": 1725,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9786252531533572
+        },
+        {
+          "index": 252,
+          "test_index": 2571,
+          "true": 0,
+          "pred": 6,
+          "confidence": 0.978257084381437
+        },
+        {
+          "index": 277,
+          "test_index": 2843,
+          "true": 6,
+          "pred": 2,
+          "confidence": 0.9741393091690339
+        },
+        {
+          "index": 994,
+          "test_index": 9913,
+          "true": 4,
+          "pred": 3,
+          "confidence": 0.9678003760803859
+        },
+        {
+          "index": 244,
+          "test_index": 2491,
+          "true": 6,
+          "pred": 2,
+          "confidence": 0.9677167212790828
+        },
+        {
+          "index": 447,
+          "test_index": 4509,
+          "true": 6,
+          "pred": 3,
+          "confidence": 0.9673892866378467
+        },
+        {
+          "index": 529,
+          "test_index": 5416,
+          "true": 9,
+          "pred": 7,
+          "confidence": 0.9663740866037194
+        },
+        {
+          "index": 381,
+          "test_index": 3842,
+          "true": 0,
+          "pred": 3,
+          "confidence": 0.9656446518226377
+        },
+        {
+          "index": 301,
+          "test_index": 3045,
+          "true": 6,
+          "pred": 3,
+          "confidence": 0.9643205521459453
+        }
+      ]
+    },
+    "frozen_pretrained": {
+      "best_epoch": 3,
+      "validation_loss": 0.5900981611013413,
+      "train_seconds": 0.5736172999895643,
+      "parameter_count": 21806058,
+      "trainable_parameter_count": 20490,
+      "learning_rate": 0.001,
+      "dropout": 0.5,
+      "batch_norm": "backbone eval",
+      "feature_standardization": "training mean/std only",
+      "feature_cache_seconds": 61.07626039999013,
+      "zero_variance_features": 0,
+      "test_seconds": 65.3274817999918,
+      "clean": {
+        "accuracy": 0.807,
+        "loss": 0.5931865866780281,
+        "correct": 807,
+        "total": 1000,
+        "macro_f1": 0.8059126674333316,
+        "confusion_matrix": [
+          [
+            85,
+            0,
+            2,
+            5,
+            1,
+            0,
+            5,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            93,
+            1,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            81,
+            1,
+            8,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            2,
+            5,
+            71,
+            9,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            5,
+            64,
+            0,
+            21,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            87,
+            0,
+            9,
+            0,
+            4
+          ],
+          [
+            17,
+            0,
+            13,
+            7,
+            15,
+            0,
+            47,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            91,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            97,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1,
+            91
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "name": "T-shirt/top",
+            "precision": 0.7657657657657657,
+            "recall": 0.85,
+            "f1": 0.8056872037914692,
+            "support": 100
+          },
+          {
+            "label": 1,
+            "name": "Trouser",
+            "precision": 0.9789473684210527,
+            "recall": 0.93,
+            "f1": 0.9538461538461539,
+            "support": 100
+          },
+          {
+            "label": 2,
+            "name": "Pullover",
+            "precision": 0.7105263157894737,
+            "recall": 0.81,
+            "f1": 0.7570093457943925,
+            "support": 100
+          },
+          {
+            "label": 3,
+            "name": "Dress",
+            "precision": 0.7717391304347826,
+            "recall": 0.71,
+            "f1": 0.7395833333333333,
+            "support": 100
+          },
+          {
+            "label": 4,
+            "name": "Coat",
+            "precision": 0.6530612244897959,
+            "recall": 0.64,
+            "f1": 0.6464646464646464,
+            "support": 100
+          },
+          {
+            "label": 5,
+            "name": "Sandal",
+            "precision": 0.9775280898876404,
+            "recall": 0.87,
+            "f1": 0.9206349206349206,
+            "support": 100
+          },
+          {
+            "label": 6,
+            "name": "Shirt",
+            "precision": 0.5222222222222223,
+            "recall": 0.47,
+            "f1": 0.49473684210526314,
+            "support": 100
+          },
+          {
+            "label": 7,
+            "name": "Sneaker",
+            "precision": 0.8425925925925926,
+            "recall": 0.91,
+            "f1": 0.8749999999999999,
+            "support": 100
+          },
+          {
+            "label": 8,
+            "name": "Bag",
+            "precision": 0.9603960396039604,
+            "recall": 0.97,
+            "f1": 0.9651741293532338,
+            "support": 100
+          },
+          {
+            "label": 9,
+            "name": "Ankle boot",
+            "precision": 0.8921568627450981,
+            "recall": 0.91,
+            "f1": 0.900990099009901,
+            "support": 100
+          }
+        ]
+      },
+      "top_errors": [
+        {
+          "index": 880,
+          "test_index": 8706,
+          "true": 6,
+          "pred": 2,
+          "confidence": 0.9951594006093055
+        },
+        {
+          "index": 215,
+          "test_index": 2219,
+          "true": 5,
+          "pred": 9,
+          "confidence": 0.9929321348376015
+        },
+        {
+          "index": 667,
+          "test_index": 6866,
+          "true": 2,
+          "pred": 6,
+          "confidence": 0.990538603474282
+        },
+        {
+          "index": 415,
+          "test_index": 4143,
+          "true": 0,
+          "pred": 2,
+          "confidence": 0.9904350247804511
+        },
+        {
+          "index": 614,
+          "test_index": 6258,
+          "true": 6,
+          "pred": 0,
+          "confidence": 0.9900452329710117
+        },
+        {
+          "index": 467,
+          "test_index": 4738,
+          "true": 2,
+          "pred": 4,
+          "confidence": 0.985699553010364
+        },
+        {
+          "index": 244,
+          "test_index": 2491,
+          "true": 6,
+          "pred": 2,
+          "confidence": 0.9840549162106187
+        },
+        {
+          "index": 315,
+          "test_index": 3164,
+          "true": 2,
+          "pred": 6,
+          "confidence": 0.983330392544301
+        },
+        {
+          "index": 645,
+          "test_index": 6686,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.9786901623528068
+        },
+        {
+          "index": 877,
+          "test_index": 8683,
+          "true": 5,
+          "pred": 7,
+          "confidence": 0.976024817232699
+        },
+        {
+          "index": 725,
+          "test_index": 7369,
+          "true": 2,
+          "pred": 0,
+          "confidence": 0.9715563412642334
+        },
+        {
+          "index": 955,
+          "test_index": 9436,
+          "true": 5,
+          "pred": 7,
+          "confidence": 0.9712731427473158
+        },
+        {
+          "index": 884,
+          "test_index": 8754,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.9710136841883736
+        },
+        {
+          "index": 186,
+          "test_index": 1968,
+          "true": 3,
+          "pred": 0,
+          "confidence": 0.9668583840616825
+        },
+        {
+          "index": 183,
+          "test_index": 1953,
+          "true": 5,
+          "pred": 7,
+          "confidence": 0.9658659036361017
+        },
+        {
+          "index": 591,
+          "test_index": 6061,
+          "true": 5,
+          "pred": 9,
+          "confidence": 0.9598788236567433
+        },
+        {
+          "index": 50,
+          "test_index": 631,
+          "true": 4,
+          "pred": 2,
+          "confidence": 0.9586560413288134
+        },
+        {
+          "index": 950,
+          "test_index": 9375,
+          "true": 5,
+          "pred": 7,
+          "confidence": 0.9546583660577961
+        },
+        {
+          "index": 459,
+          "test_index": 4638,
+          "true": 9,
+          "pred": 7,
+          "confidence": 0.9504714238498242
+        },
+        {
+          "index": 252,
+          "test_index": 2571,
+          "true": 0,
+          "pred": 6,
+          "confidence": 0.9498590958387558
+        }
+      ]
+    },
+    "frozen_random": {
+      "best_epoch": 1,
+      "validation_loss": 1.3367437291145325,
+      "train_seconds": 0.36996409999846946,
+      "parameter_count": 21806058,
+      "trainable_parameter_count": 20490,
+      "learning_rate": 0.001,
+      "dropout": 0.5,
+      "batch_norm": "backbone eval",
+      "feature_standardization": "training mean/std only",
+      "feature_cache_seconds": 51.19664769999508,
+      "zero_variance_features": 193,
+      "test_seconds": 64.64987210000982,
+      "clean": {
+        "accuracy": 0.684,
+        "loss": 0.9332662944793702,
+        "correct": 684,
+        "total": 1000,
+        "macro_f1": 0.67978485983875,
+        "confusion_matrix": [
+          [
+            61,
+            0,
+            5,
+            18,
+            5,
+            3,
+            6,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            90,
+            2,
+            5,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            66,
+            3,
+            19,
+            1,
+            9,
+            0,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            2,
+            83,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            15,
+            51,
+            0,
+            21,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            62,
+            0,
+            25,
+            0,
+            12
+          ],
+          [
+            8,
+            1,
+            31,
+            13,
+            14,
+            3,
+            28,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            76,
+            1,
+            19
+          ],
+          [
+            0,
+            0,
+            4,
+            8,
+            4,
+            7,
+            2,
+            1,
+            73,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            3,
+            1,
+            94
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 0,
+            "name": "T-shirt/top",
+            "precision": 0.8243243243243243,
+            "recall": 0.61,
+            "f1": 0.7011494252873564,
+            "support": 100
+          },
+          {
+            "label": 1,
+            "name": "Trouser",
+            "precision": 0.9375,
+            "recall": 0.9,
+            "f1": 0.9183673469387755,
+            "support": 100
+          },
+          {
+            "label": 2,
+            "name": "Pullover",
+            "precision": 0.5365853658536586,
+            "recall": 0.66,
+            "f1": 0.5919282511210762,
+            "support": 100
+          },
+          {
+            "label": 3,
+            "name": "Dress",
+            "precision": 0.5684931506849316,
+            "recall": 0.83,
+            "f1": 0.6747967479674797,
+            "support": 100
+          },
+          {
+            "label": 4,
+            "name": "Coat",
+            "precision": 0.5483870967741935,
+            "recall": 0.51,
+            "f1": 0.5284974093264249,
+            "support": 100
+          },
+          {
+            "label": 5,
+            "name": "Sandal",
+            "precision": 0.7560975609756098,
+            "recall": 0.62,
+            "f1": 0.6813186813186813,
+            "support": 100
+          },
+          {
+            "label": 6,
+            "name": "Shirt",
+            "precision": 0.3783783783783784,
+            "recall": 0.28,
+            "f1": 0.3218390804597701,
+            "support": 100
+          },
+          {
+            "label": 7,
+            "name": "Sneaker",
+            "precision": 0.7238095238095238,
+            "recall": 0.76,
+            "f1": 0.7414634146341463,
+            "support": 100
+          },
+          {
+            "label": 8,
+            "name": "Bag",
+            "precision": 0.9012345679012346,
+            "recall": 0.73,
+            "f1": 0.8066298342541436,
+            "support": 100
+          },
+          {
+            "label": 9,
+            "name": "Ankle boot",
+            "precision": 0.746031746031746,
+            "recall": 0.94,
+            "f1": 0.831858407079646,
+            "support": 100
+          }
+        ]
+      },
+      "top_errors": [
+        {
+          "index": 316,
+          "test_index": 3174,
+          "true": 6,
+          "pred": 2,
+          "confidence": 0.9765025323142791
+        },
+        {
+          "index": 591,
+          "test_index": 6061,
+          "true": 5,
+          "pred": 9,
+          "confidence": 0.9632586035804893
+        },
+        {
+          "index": 286,
+          "test_index": 2910,
+          "true": 6,
+          "pred": 8,
+          "confidence": 0.9623116906386316
+        },
+        {
+          "index": 317,
+          "test_index": 3192,
+          "true": 0,
+          "pred": 5,
+          "confidence": 0.9571071792241419
+        },
+        {
+          "index": 645,
+          "test_index": 6686,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.9473389779146307
+        },
+        {
+          "index": 574,
+          "test_index": 5871,
+          "true": 8,
+          "pred": 5,
+          "confidence": 0.942398808482493
+        },
+        {
+          "index": 884,
+          "test_index": 8754,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.9066239856598649
+        },
+        {
+          "index": 776,
+          "test_index": 7766,
+          "true": 5,
+          "pred": 9,
+          "confidence": 0.9062021403655905
+        },
+        {
+          "index": 656,
+          "test_index": 6792,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.8998275203466501
+        },
+        {
+          "index": 799,
+          "test_index": 7961,
+          "true": 7,
+          "pred": 9,
+          "confidence": 0.8998206049709788
+        },
+        {
+          "index": 655,
+          "test_index": 6788,
+          "true": 4,
+          "pred": 2,
+          "confidence": 0.8968460513271149
+        },
+        {
+          "index": 239,
+          "test_index": 2457,
+          "true": 8,
+          "pred": 7,
+          "confidence": 0.8955152045836856
+        },
+        {
+          "index": 498,
+          "test_index": 5077,
+          "true": 9,
+          "pred": 7,
+          "confidence": 0.8905509201981147
+        },
+        {
+          "index": 303,
+          "test_index": 3081,
+          "true": 4,
+          "pred": 2,
+          "confidence": 0.8904951425814251
+        },
+        {
+          "index": 528,
+          "test_index": 5397,
+          "true": 4,
+          "pred": 2,
+          "confidence": 0.8855812110091581
+        },
+        {
+          "index": 423,
+          "test_index": 4224,
+          "true": 0,
+          "pred": 6,
+          "confidence": 0.8832007781919513
+        },
+        {
+          "index": 168,
+          "test_index": 1837,
+          "true": 2,
+          "pred": 6,
+          "confidence": 0.86227970974377
+        },
+        {
+          "index": 338,
+          "test_index": 3450,
+          "true": 2,
+          "pred": 6,
+          "confidence": 0.8607575456830246
+        },
+        {
+          "index": 146,
+          "test_index": 1575,
+          "true": 2,
+          "pred": 6,
+          "confidence": 0.8521533459253652
+        },
+        {
+          "index": 212,
+          "test_index": 2181,
+          "true": 8,
+          "pred": 2,
+          "confidence": 0.8486502773536074
+        }
+      ]
+    }
+  }
+}

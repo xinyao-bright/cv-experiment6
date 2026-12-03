@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "config": {
+    "epochs": 10,
+    "batch_size": 16,
+    "seed": 42,
+    "optimizer": "Adam",
+    "finetune_learning_rate": 0.0001,
+    "probe_learning_rate": 0.001,
+    "dropout": 0.5,
+    "input": "Tensor bilinear antialias resize299; gray replicated3; Normalize(.5,.5); transform_input=False",
+    "aux_logits": false,
+    "selection": "minimum validation cross entropy",
+    "frozen_feature_transform": "training-only featurewise mean/std, population std; zero std replaced by1",
+    "split_sha256": "df23aa09ea96f6cbeab45e0a64b9d0ae233b36fa01062ef78a021938f6d14c61"
+  },
+  "finished_at": "2026-12-03T14:10:45+0800"
+}

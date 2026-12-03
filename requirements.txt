@@ -1,0 +1,9 @@
+# Install a mutually compatible torch / torchvision pair for your device.
+# Actual measured versions are recorded in results/summary.json.
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+matplotlib>=3.8
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
